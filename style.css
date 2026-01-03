@@ -1,0 +1,47 @@
+:root {
+--gold: #C5A023;
+--dark: #0A0A0A;
+--white: #E0E0E0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--dark); color: white; font-family: 'Montserrat', 'Reem Kufi', sans-serif; line-height: 1.6; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: rgba(0,0,0,0.9); position: fixed; width: 100%; z-index: 2000; }
+.logo span { color: var(--gold); }
+.nav-menu { display: flex; list-style: none; }
+.nav-menu li { margin-right: 25px; }
+.nav-menu a { text-decoration: none; color: white; font-size: 0.9rem; transition: 0.3s; }
+.nav-menu a:hover { color: var(--gold); }
+
+.hero {
+height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('exterior.png');
+background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.hero h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 15px; }
+
+.delivery-bar { background: var(--gold); color: black; text-align: center; padding: 15px; font-weight: bold; }
+.delivery-bar a { color: black; margin-right: 15px; text-decoration: underline; }
+
+.grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 40px 8%; }
+.grid-item { position: relative; border-radius: 12px; overflow: hidden; height: 300px; border: 1px solid #222; }
+.grid-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.grid-item:hover img { transform: scale(1.1); }
+.item-info { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.8); padding: 15px; }
+
+.about-container { padding: 60px 8%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.about-image { flex: 1; min-width: 300px; }
+.about-image img { width: 100%; border-radius: 15px; }
+.about-text { flex: 1; min-width: 300px; }
+
+.btn { padding: 12px 25px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 10px; transition: 0.3s; }
+.btn-gold { background: var(--gold); color: black; font-weight: bold; }
+.btn-outline { border: 2px solid var(--gold); color: var(--gold); }
+
+footer { padding: 40px; text-align: center; background: #000; border-top: 1px solid #222; }
+
+@media (max-width: 768px) {
+.nav-menu { position: fixed; right: -100%; top: 70px; flex-direction: column; background: #000; width: 100%; padding: 40px; }
+.nav-menu.active { right: 0; }
+.hero h1 { font-size: 2.2rem; }
+}
